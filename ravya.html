@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ravya 🌌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 20%, #203b70 0%, transparent 35%),
+        radial-gradient(circle at 10% 90%, #171044 0%, transparent 40%),
+        radial-gradient(circle at 90% 70%, #101d45 0%, transparent 35%),
+        #030712;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   STAR BACKGROUND
+========================= */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+    border-radius: 50%;
+
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(2);
+    }
+}
+
+/* =========================
+   SLIDER
+========================= */
+
+.slider {
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    position: relative;
+    z-index: 2;
+}
+
+.slides {
+    display: flex;
+
+    width: 500vw;
+    height: 100vh;
+
+    transition: transform 0.8s cubic-bezier(.77,0,.18,1);
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    width: min(90%, 700px);
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background: rgba(7, 15, 35, 0.72);
+
+    border: 1px solid rgba(150, 190, 255, 0.15);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 80px rgba(65, 110, 255, 0.12),
+        inset 0 0 30px rgba(255,255,255,0.02);
+}
+
+/* =========================
+   MOON
+========================= */
+
+.moon {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+
+    background: #fff6d6;
+
+    box-shadow:
+        0 0 25px rgba(255,246,214,.6),
+        0 0 70px rgba(255,246,214,.2);
+
+    position: relative;
+}
+
+.moon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: #071027;
+
+    left: 23px;
+    top: -12px;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.small {
+    color: #9bbcff;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(55px, 12vw, 90px);
+
+    font-weight: 500;
+
+    color: #f7f2e8;
+
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(30px, 7vw, 48px);
+
+    font-weight: 500;
+
+    color: #f6f2e9;
+
+    margin-bottom: 20px;
+}
+
+p {
+    color: #aebedb;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    margin-top: 25px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(22px, 5vw, 30px);
+
+    line-height: 1.5;
+
+    color: #e9edf7;
+}
+
+.message strong {
+    color: #b7d0ff;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.next-btn {
+    margin-top: 35px;
+
+    padding: 13px 30px;
+
+    border: 1px solid rgba(160,190,255,.25);
+
+    border-radius: 30px;
+
+    background: rgba(100,140,255,.12);
+
+    color: #c7d8ff;
+
+    cursor: pointer;
+
+    font-family: 'Poppins';
+
+    transition: .3s;
+}
+
+.next-btn:hover {
+    transform: translateY(-3px);
+
+    background: rgba(100,140,255,.22);
+
+    box-shadow: 0 0 25px rgba(100,140,255,.2);
+}
+
+/* =========================
+   PROPOSAL
+========================= */
+
+.question {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(28px, 6vw, 44px);
+
+    color: #f6f2e9;
+
+    line-height: 1.4;
+
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+}
+
+button {
+    min-width: 145px;
+
+    padding: 15px 25px;
+
+    border-radius: 35px;
+
+    font-family: 'Poppins';
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+/* YES */
+
+.yes {
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #b5d5ff,
+        #728aff
+    );
+
+    color: #071020;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 0 25px rgba(100,130,255,.3);
+}
+
+.yes:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 0 40px rgba(100,130,255,.5);
+}
+
+/* NO */
+
+.no {
+    background: transparent;
+
+    border: 1px solid rgba(160,180,220,.25);
+
+    color: #aebbd5;
+}
+
+.no:hover {
+    border-color: #8fa7d0;
+
+    transform: translateY(-3px);
+}
+
+/* =========================
+   POPUP
+========================= */
+
+.popup {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,.55);
+
+    backdrop-filter: blur(6px);
+
+    z-index: 20;
+}
+
+.popup-box {
+    width: min(85%, 420px);
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,35,70,.96),
+            rgba(7,13,30,.98)
+        );
+
+    border: 1px solid rgba(150,190,255,.25);
+
+    box-shadow:
+        0 0 60px rgba(70,110,255,.25);
+
+    animation: popupIn .45s ease;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.popup-emoji {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+.popup-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 32px;
+
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+.popup-box p {
+    margin-bottom: 22px;
+}
+
+.close-popup {
+    padding: 11px 25px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #7893ff;
+
+    color: #071020;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final-screen {
+    display: none;
+
+    text-align: center;
+}
+
+.final-name {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(55px, 12vw, 90px);
+
+    color: #f7f1df;
+
+    text-shadow:
+        0 0 20px rgba(180,210,255,.5),
+        0 0 60px rgba(120,150,255,.3);
+
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 15px rgba(180,210,255,.4);
+    }
+
+    to {
+        text-shadow:
+            0 0 35px rgba(180,210,255,.8),
+            0 0 80px rgba(120,150,255,.4);
+    }
+}
+
+.final-text {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 27px;
+
+    line-height: 1.6;
+
+    color: #e9edf7;
+
+    margin-top: 15px;
+}
+
+/* =========================
+   SLIDE DOTS
+========================= */
+
+.dots {
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    gap: 8px;
+
+    z-index: 10;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: rgba(180,200,240,.25);
+
+    transition: .3s;
+}
+
+.dot.active {
+    width: 22px;
+
+    border-radius: 10px;
+
+    background: #8eacff;
+
+    box-shadow: 0 0 10px rgba(130,160,255,.5);
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle {
+    position: fixed;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #91b6ff;
+
+    opacity: .4;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+
+    from {
+        transform:
+            translateY(110vh)
+            translateX(0);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .5;
+    }
+
+    80% {
+        opacity: .3;
+    }
+
+    to {
+        transform:
+            translateY(-10vh)
+            translateX(80px);
+
+        opacity: 0;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .card {
+        padding: 38px 22px;
+    }
+
+    .moon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .moon::after {
+        width: 60px;
+        height: 60px;
+    }
+
+    .message {
+        font-size: 21px;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+
+    button {
+        min-width: 135px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+
+<!-- =========================
+     SLIDER
+========================= -->
+
+<div class="slider">
+
+<div class="slides" id="slides">
+
+
+<!-- =========================
+     SLIDE 1
+========================= -->
+
+<section class="slide">
+
+<div class="card">
+
+    <div class="moon"></div>
+
+    <div class="small">
+        A little message for you
+    </div>
+
+    <h1>Ravya</h1>
+
+    <p>
+        Some people enter our lives quietly...
+        and somehow become important before we even realize it.
+    </p>
+
+    <button class="next-btn" onclick="nextSlide()">
+        Continue ✨
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SLIDE 2
+========================= -->
+
+<section class="slide">
+
+<div class="card">
+
+    <div class="small">
+        Something I noticed
+    </div>
+
+    <div class="message">
+
+        Hey Ravya, we met recently...
+
+        <br><br>
+
+        but even then, I feel like
+        <strong>we've known each other for so long.</strong> 🌙
+
+    </div>
+
+    <button class="next-btn" onclick="nextSlide()">
+        Keep reading 🌌
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SLIDE 3
+========================= -->
+
+<section class="slide">
+
+<div class="card">
+
+    <div class="small">
+        What I feel
+    </div>
+
+    <div class="message">
+
+        I feel a very genuine
+        connection with you. ✨
+
+        <br><br>
+
+        There's something about talking to you
+        that feels natural...
+
+        <br><br>
+
+        And honestly, I really like
+        having you in my life. 🪐
+
+    </div>
+
+    <button class="next-btn" onclick="nextSlide()">
+        One more thing 🌙
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SLIDE 4
+========================= -->
+
+<section class="slide">
+
+<div class="card">
+
+    <div class="small">
+        From my heart
+    </div>
+
+    <div class="message">
+
+        I feel like we could have
+        a really beautiful future together.
+
+        <br><br>
+
+        I really have feelings for you...
+
+        <br><br>
+
+        and if you let me,
+        I want to be there for you
+        for a very, very long time. ✨
+
+    </div>
+
+    <button class="next-btn" onclick="nextSlide()">
+        There's something I want to ask... 🌌
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SLIDE 5
+========================= -->
+
+<section class="slide">
+
+<div class="card">
+
+    <div id="proposal">
+
+        <div class="small">
+            So, Ravya...
+        </div>
+
+        <div class="question">
+
+            Will you be my girlfriend? ✨
+
+        </div>
+
+        <p style="margin-bottom:28px;">
+            I'd really love to make some beautiful
+            memories with you. 🌙
+        </p>
+
+        <div class="buttons">
+
+            <button class="yes" onclick="sayYes()">
+                YES ✨
+            </button>
+
+            <button class="no" onclick="sayNo()">
+                NO 🥺
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Final screen -->
+
+    <div class="final-screen" id="finalScreen">
+
+        <div class="small">
+            Our little universe begins...
+        </div>
+
+        <div class="final-name">
+            Ravya ✨
+        </div>
+
+        <div class="final-text">
+
+            Then maybe this is where
+            our story really begins. 🌌
+
+            <br><br>
+
+            I'm really glad I met you. 🌙
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+</div>
+</div>
+
+
+<!-- =========================
+     DOTS
+========================= -->
+
+<div class="dots">
+
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+
+</div>
+
+
+<!-- =========================
+     NO POPUP
+========================= -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-box">
+
+        <div class="popup-emoji">
+            🥺🌙
+        </div>
+
+        <h3>
+            Wait...
+        </h3>
+
+        <p>
+            Plss don't reject me yet 🥹✨
+            <br><br>
+            At least think about it...
+            I really mean everything I said. 🌌
+        </p>
+
+        <button
+            class="close-popup"
+            onclick="closePopup()"
+        >
+            Okay, I'll think 🌙
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CREATE STARS
+========================= */
+
+const starContainer =
+    document.getElementById("stars");
+
+for(let i = 0; i < 150; i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    starContainer.appendChild(star);
+}
+
+
+/* =========================
+   CREATE PARTICLES
+========================= */
+
+for(let i = 0; i < 25; i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (7 + Math.random() * 8) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    document.body.appendChild(particle);
+}
+
+
+/* =========================
+   SLIDER
+========================= */
+
+const slides =
+    document.getElementById("slides");
+
+const dots =
+    document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+
+function goToSlide(index){
+
+    if(index < 0) index = 0;
+
+    if(index > 4) index = 4;
+
+    currentSlide = index;
+
+    slides.style.transform =
+        `translateX(-${index * 100}vw)`;
+
+    dots.forEach((dot, i) => {
+
+        dot.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+}
+
+function nextSlide(){
+
+    if(currentSlide < 4){
+
+        goToSlide(currentSlide + 1);
+
+    }
+}
+
+
+/* =========================
+   TOUCH / SWIPE
+========================= */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener(
+    "touchstart",
+    function(e){
+
+        touchStartX =
+            e.changedTouches[0].screenX;
+
+    },
+    {passive:true}
+);
+
+
+document.addEventListener(
+    "touchend",
+    function(e){
+
+        touchEndX =
+            e.changedTouches[0].screenX;
+
+        handleSwipe();
+
+    },
+    {passive:true}
+);
+
+
+function handleSwipe(){
+
+    const distance =
+        touchEndX - touchStartX;
+
+    if(Math.abs(distance) < 50)
+        return;
+
+    if(distance < 0){
+
+        // Swipe left
+        if(currentSlide < 4)
+            goToSlide(currentSlide + 1);
+
+    } else {
+
+        // Swipe right
+        if(currentSlide > 0)
+            goToSlide(currentSlide - 1);
+
+    }
+}
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+function sayNo(){
+
+    const popup =
+        document.getElementById("popup");
+
+    popup.style.display = "flex";
+}
+
+
+function closePopup(){
+
+    const popup =
+        document.getElementById("popup");
+
+    popup.style.display = "none";
+}
+
+
+/* =========================
+   YES BUTTON
+========================= */
+
+function sayYes(){
+
+    const proposal =
+        document.getElementById("proposal");
+
+    const finalScreen =
+        document.getElementById("finalScreen");
+
+    proposal.style.display = "none";
+
+    finalScreen.style.display = "block";
+
+    celebration();
+
+}
+
+
+/* =========================
+   CELEBRATION
+========================= */
+
+function celebration(){
+
+    for(let i = 0; i < 60; i++){
+
+        const particle =
+            document.createElement("div");
+
+        particle.style.position = "fixed";
+
+        particle.style.left = "50%";
+
+        particle.style.top = "50%";
+
+        particle.style.width = "5px";
+
+        particle.style.height = "5px";
+
+        particle.style.borderRadius = "50%";
+
+        particle.style.background =
+            [
+                "#9dc4ff",
+                "#fff5cf",
+                "#a99cff",
+                "#7edcff"
+            ][
+                Math.floor(
+                    Math.random() * 4
+                )
+            ];
+
+        particle.style.zIndex = "30";
+
+        const angle =
+            Math.random() * Math.PI * 2;
+
+        const distance =
+            100 + Math.random() * 300;
+
+        const x =
+            Math.cos(angle) * distance;
+
+        const y =
+            Math.sin(angle) * distance;
+
+        particle.animate(
+
+            [
+                {
+                    transform: "translate(-50%, -50%)",
+                    opacity: 1
+                },
+
+                {
+                    transform:
+                        `translate(
+                            calc(-50% + ${x}px),
+                            calc(-50% + ${y}px)
+                        )`,
+                    opacity: 0
+                }
+            ],
+
+            {
+                duration:
+                    1200 + Math.random() * 1000,
+
+                easing: "cubic-bezier(.2,.8,.3,1)"
+            }
+
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(
+            () => particle.remove(),
+            2300
+        );
+    }
+}
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key === "ArrowRight")
+            nextSlide();
+
+        if(e.key === "ArrowLeft" &&
+           currentSlide > 0)
+            goToSlide(currentSlide - 1);
+
+    }
+);
+
+</script>
+
+</body>
+</html>
